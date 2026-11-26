@@ -1,0 +1,26 @@
+# Only these inputs enter the Docker build context.
+**
+!package.json
+!index.html
+!styles.css
+!app.js
+!favicon.svg
+!scripts/
+!scripts/build.mjs
+!src/
+!src/*.js
+!models/
+!models/u2netp.onnx
+!models/U2NET-LICENSE.txt
+!models/README.md
+!vendor/
+!vendor/ASSET_MANIFEST.json
+!vendor/onnxruntime-web-1.23.2/
+!vendor/onnxruntime-web-1.23.2/ort.wasm.min.mjs
+!vendor/onnxruntime-web-1.23.2/ort-wasm-simd-threaded.mjs
+!vendor/onnxruntime-web-1.23.2/ort-wasm-simd-threaded.wasm
+!vendor/onnxruntime-web-1.23.2/LICENSE
+!vendor/onnxruntime-web-1.23.2/ThirdPartyNotices.txt
+!deploy/
+!deploy/Dockerfile
+!deploy/nginx-static.conf

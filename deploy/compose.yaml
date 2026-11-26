@@ -1,0 +1,32 @@
+name: moa-studio
+
+services:
+  web:
+    image: moa-studio-web:${MOA_IMAGE_TAG:-0.3.1}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: moa-studio-web
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    expose:
+      - "80"
+    tmpfs:
+      - /var/cache/nginx:rw,noexec,nosuid,size=32m
+      - /var/run:rw,noexec,nosuid,size=1m
+      - /tmp:rw,noexec,nosuid,size=8m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    networks:
+      - shared-proxy
+
+networks:
+  shared-proxy:
+    external: true
+    name: ${PROXY_NETWORK:-pet-curation_pet_internal}

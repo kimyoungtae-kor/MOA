@@ -1,0 +1,10 @@
+# Optional HTTP-01 challenge webroot. Create deploy/acme before enabling this file.
+services:
+  web:
+    volumes:
+      - type: bind
+        source: ${MOA_ACME_DIR:-./acme}
+        target: /var/www/certbot
+        read_only: true
+        bind:
+          create_host_path: false

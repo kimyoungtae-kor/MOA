@@ -1,0 +1,73 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+release/
+*.log
+
+# Internal planning, submission drafts and browser QA
+/docs/
+/qa/
+/.qa/
+/.asset-work/
+/포트폴리오_기록/
+/이미지텍스트합성_과제자료/
+/VALIDATION.md
+/SUBMISSION.md
+/제출_입력문안.txt
+/*_기획규칙.md
+/*_대화와판단기록.md
+/*_검토기록.md
+/*_점검결과.md
+
+# Local environment, keys and certificates
+.env
+.env.*
+!.env.example
+deploy/acme/
+certs/
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+credentials.json
+
+# User exports and local backups
+/exports/
+/backups/
+/uploads/
+moa-templates*.json
+*.sqlite
+*.sqlite3
+*.kdbx
+
+# Local coding assistant state and instructions
+.openai/
+.codex/
+.agents/
+.claude/
+.cursor/
+.continue/
+.opencode/
+.aider*
+.cursorrules
+.windsurfrules
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.github/copilot-instructions.md
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.bak
+*.tmp
+*~

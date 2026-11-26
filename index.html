@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4f5">
+  <meta name="description" content="이미지와 문구를 조합하고 여러 비율의 공지와 홍보 이미지를 만드는 MOA studio 편집기.">
+  <title>MOA studio — 이미지에 생각을 담다</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#editor">편집 영역으로 바로 가기</a>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="#editor" aria-label="MOA studio 편집기">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M5 21V7l9 10 9-10v14M14 17v4"/></svg></span>
+        <span>MOA<span class="brand-light">studio</span></span>
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <div class="project-meta">
+        <label class="sr-only" for="project-name">디자인 이름</label>
+        <input id="project-name" class="project-name" value="나의 첫 번째 디자인" maxlength="80" autocomplete="off">
+        <span id="save-status" class="save-status" role="status" aria-live="polite">새 디자인</span>
+      </div>
+      <div class="header-actions">
+        <div class="history-actions" role="group" aria-label="편집 기록">
+          <button id="undo-btn" class="icon-button" type="button" aria-label="실행 취소" title="실행 취소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button>
+          <button id="redo-btn" class="icon-button" type="button" aria-label="다시 실행" title="다시 실행"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button>
+        </div>
+        <button id="save-template-btn" class="button button-secondary" type="button" aria-label="템플릿 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>템플릿 저장</span></button>
+        <button id="export-btn" class="button button-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>다운로드</span></button>
+      </div>
+    </header>
+
+    <main class="workspace" id="editor" tabindex="-1">
+      <aside class="library-sidebar" aria-label="디자인 라이브러리">
+        <nav class="library-tabs" aria-label="자료 선택" role="tablist">
+          <button type="button" data-library="presets" aria-selected="true" aria-controls="library-presets" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg><span>템플릿</span></button>
+          <button type="button" data-library="saved" aria-selected="false" aria-controls="library-saved" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4Z"/></svg><span>내 저장</span></button>
+          <button type="button" data-library="brand" aria-selected="false" aria-controls="library-brand" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 6-9 12L3 9Zm-9 6h18M8 9l4 12 4-12"/></svg><span>브랜드</span></button>
+          <button type="button" data-library="batch" aria-selected="false" aria-controls="library-batch" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M8 21h13V8M7 8h6M7 12h4"/></svg><span>일괄 제작</span></button>
+        </nav>
+
+        <section class="library-panel" id="library-presets" aria-labelledby="presets-heading">
+          <div class="section-heading"><div><p class="eyebrow">YOUR NEXT DESIGN</p><h1 id="presets-heading">어떤 이야기를<br>담아볼까요?</h1></div></div>
+          <div class="blank-start-card"><button id="blank-start" class="button button-secondary full-width" type="button">템플릿 없이 시작</button><p class="field-note">문구 없이 사진만 편집하거나 누끼를 저장하세요. 현재 사진은 유지됩니다.</p></div>
+          <label id="keep-photo-option" class="keep-photo-option" hidden><input id="keep-photo" type="checkbox" checked><span>새 템플릿에 현재 사진 유지</span></label>
+          <label class="search-field" for="preset-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="preset-search" type="search" placeholder="템플릿 검색" autocomplete="off"></label>
+          <div class="category-filters" role="group" aria-label="템플릿 용도">
+            <button type="button" data-category="all" aria-pressed="true">전체</button>
+            <button type="button" data-category="공지" aria-pressed="false">공지</button>
+            <button type="button" data-category="홍보" aria-pressed="false">홍보</button>
+            <button type="button" data-category="썸네일" aria-pressed="false">썸네일</button>
+          </div>
+          <details class="quick-form"><summary>내용만 빠르게 바꾸기</summary>
+            <label class="field" for="quick-eyebrow"><span>작은 제목</span><input id="quick-eyebrow" data-form-role="eyebrow" maxlength="10000"></label>
+            <label class="field" for="quick-title"><span>메인 제목</span><textarea id="quick-title" data-form-role="title" rows="2" maxlength="10000"></textarea></label>
+            <label class="field" for="quick-subtitle"><span>설명·가격</span><textarea id="quick-subtitle" data-form-role="subtitle" rows="2" maxlength="10000"></textarea></label>
+            <label class="field" for="quick-footer"><span>기간·안내</span><input id="quick-footer" data-form-role="footer" maxlength="10000"></label>
+          </details>
+          <div id="preset-list" class="preset-list" aria-label="기본 템플릿 목록"></div>
+          <p class="panel-footnote">마음에 드는 구성을 고르고<br>문구와 사진을 내 이야기로 바꿔보세요.</p>
+        </section>
+
+        <section class="library-panel" id="library-saved" aria-labelledby="saved-heading" hidden>
+          <p class="eyebrow">MADE BY YOU</p><h2 id="saved-heading">다음에도, 이 디자인</h2>
+          <p class="panel-description">지금 만든 구성을 이름으로 저장하고 다시 꺼내 쓰세요.</p>
+          <label class="field" for="template-name"><span>템플릿 이름</span><input id="template-name" value="나의 템플릿" maxlength="60" placeholder="예: 주간 공지 카드" autocomplete="off"></label>
+          <div id="saved-list" class="saved-list" aria-label="저장한 템플릿"></div>
+          <div class="library-file-actions">
+            <label class="button button-secondary file-button" for="import-json"><input id="import-json" class="sr-only" type="file" accept=".json,application/json"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"/></svg>JSON 가져오기</label>
+            <button id="export-json" class="button button-quiet" type="button">JSON 백업</button>
+          </div>
+        </section>
+
+        <section class="library-panel" id="library-brand" aria-labelledby="brand-heading" hidden>
+          <p class="eyebrow">YOUR SIGNATURE</p><h2 id="brand-heading">나만의 브랜드</h2>
+          <p class="panel-description">자주 쓰는 색과 로고를 한곳에 모아두세요.</p>
+          <label class="field" for="brand-name"><span>브랜드 이름</span><input id="brand-name" placeholder="브랜드 또는 프로젝트 이름" maxlength="60" autocomplete="off"></label>
+          <label class="field" for="brand-color"><span>브랜드 색상</span><span class="color-control"><input id="brand-color" type="color" value="#d8f36a"><span>대표 색상</span></span></label>
+          <label class="field" for="brand-logo"><span>로고 이미지</span><input id="brand-logo" class="file-input" type="file" accept="image/png,image/jpeg"></label>
+          <button id="brand-clear" class="text-button" type="button">브랜드 이름·로고 지우기</button>
+          <button id="brand-save" class="button button-ink full-width" type="button">브랜드 저장</button>
+          <p id="brand-note" class="field-note" role="status"></p>
+        </section>
+
+        <section class="library-panel" id="library-batch" aria-labelledby="batch-heading" hidden>
+          <p class="eyebrow">ONE DESIGN, MANY STORIES</p><h2 id="batch-heading">한 번에 여러 장</h2>
+          <p class="panel-description">같은 구성에 다른 문구를 넣어, 여러 디자인을 만들어보세요.</p>
+          <label class="field" for="batch-csv"><span>문구 목록 · CSV</span><textarea id="batch-csv" class="csv-input" rows="9" spellcheck="false">name,title,subtitle,eyebrow,footer
+봄 소식,새로운 계절의 시작,가볍게 꺼내 보는 이번 주 이야기,NEWS,MOA STUDIO
+주말 안내,느긋한 주말을 위해,우리의 새로운 소식을 만나보세요,NOTICE,MOA STUDIO
+새로운 만남,반가운 소식을 전해요,오늘의 이야기를 한 장에 담아보세요,HELLO,MOA STUDIO</textarea></label>
+          <p class="field-note">첫 줄의 항목명은 그대로 두고, 아래 문구를 바꿔주세요.</p>
+          <div class="stack-actions"><button id="batch-preview" class="button button-ink" type="button">목록 미리보기</button><button id="batch-export" class="button button-secondary" type="button">목록 이미지 저장</button></div>
+          <div id="batch-list" class="batch-list" aria-label="일괄 제작 미리보기"></div>
+        </section>
+      </aside>
+
+      <section class="editor-workspace" aria-label="미리보기와 출력 비율">
+        <div class="workspace-toolbar">
+          <div class="ratio-tools"><span class="toolbar-label">출력 비율</span><div id="ratio-tabs" class="ratio-tabs" role="group" aria-label="출력 비율 선택">
+            <button type="button" data-ratio="square" aria-pressed="true"><span class="ratio-icon ratio-square" aria-hidden="true"></span>1:1</button>
+            <button type="button" data-ratio="portrait" aria-pressed="false"><span class="ratio-icon ratio-portrait" aria-hidden="true"></span>4:5</button>
+            <button type="button" data-ratio="story" aria-pressed="false"><span class="ratio-icon ratio-story" aria-hidden="true"></span>9:16</button>
+            <button type="button" data-ratio="wide" aria-pressed="false"><span class="ratio-icon ratio-wide" aria-hidden="true"></span>16:9</button>
+          </div></div>
+          <button id="multi-toggle" class="button button-quiet multi-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="15" y="4" width="6" height="10" rx="1"/></svg>한눈에 보기</button>
+        </div>
+        <div class="stage-area">
+          <div id="stage-wrap" class="stage-wrap"><canvas id="stage-canvas" width="1080" height="1080" tabindex="0" aria-label="이미지와 문구 미리보기. 오른쪽 속성에서 문구를 편집할 수 있습니다.">브라우저에서 캔버스를 지원하지 않습니다. 최신 브라우저로 열어주세요.</canvas><div id="selection-box" class="selection-box" aria-hidden="true" hidden></div></div>
+          <div id="multi-grid" class="multi-grid" aria-label="비율별 미리보기" hidden></div>
+        </div>
+        <div class="workspace-bottom"><p id="editor-hint">문구를 클릭해 선택하고, 끌어서 위치를 바꿔보세요.</p><span id="canvas-size" class="canvas-size">1080 × 1080 px</span></div>
+        <p id="canvas-warnings" class="canvas-warnings" role="status" aria-live="polite"></p>
+        <p class="keyboard-hint">Tab으로 도구 이동 <span aria-hidden="true">·</span> 숫자 입력칸에서 방향키로 값 조절</p>
+      </section>
+
+      <aside class="properties-sidebar" aria-label="이미지와 문구 편집 도구">
+        <section class="property-section image-section" aria-labelledby="image-heading">
+          <div class="section-heading"><h2 id="image-heading">배경 이미지</h2><button id="image-remove" class="text-button" type="button">이미지 지우기</button></div>
+          <label id="image-drop" class="image-drop" for="image-file"><input id="image-file" class="sr-only" type="file" accept="image/png,image/jpeg"><span class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg></span><span><strong>사진을 놓거나 불러오세요</strong><small>PNG · JPEG</small></span><svg class="upload-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V5m-4 4 4-4 4 4"/></svg></label>
+          <div class="field-row background-basics"><label class="field" for="bg-color"><span>배경 색</span><span class="color-control"><input id="bg-color" type="color" value="#163e32"><span class="sr-only">배경 색상 선택</span></span></label><label class="field" for="bg-fit"><span>이미지 맞춤</span><select id="bg-fit"><option value="cover">꽉 채우기</option><option value="contain">전체 보기</option></select></label></div>
+          <section id="bg-tool" class="bg-tool" aria-label="브라우저 AI 배경 제거">
+            <div class="bg-tool-heading"><strong>자동 배경 제거</strong><span>이 기기에서 처리</span></div>
+            <div class="bg-action-row"><button id="bg-remove-btn" class="button button-ink" type="button" disabled>배경 지우기</button><button id="bg-cancel-btn" class="button button-secondary" type="button" hidden>취소</button></div>
+            <p id="bg-status-title" class="bg-status-title">사진을 선택해 주세요</p><p id="bg-status-detail" class="bg-status-detail" role="status" aria-live="polite">사진을 서버로 보내지 않고 이 브라우저에서 처리합니다.</p>
+            <progress id="bg-progress" aria-label="AI 모델 다운로드 진행" max="100" hidden></progress>
+            <div id="bg-result-actions" class="bg-result-actions" hidden><button id="bg-restore-btn" class="text-button" type="button" disabled>사진 원본으로</button><button id="bg-download-btn" class="text-button" type="button" disabled>투명 PNG 저장</button></div>
+            <p id="bg-notice" class="bg-notice" role="status" hidden></p>
+          </section>
+          <details class="advanced-settings"><summary>밝기·초점·이미지 출처</summary><div class="details-body">
+            <label class="field" for="bg-surface"><span>배경 바탕</span><select id="bg-surface"><option value="design">템플릿 배경</option><option value="solid">단색</option><option value="transparent">투명</option></select></label>
+            <label class="field range-field" for="bg-dim"><span>어둡게</span><input id="bg-dim" type="range" min="0" max="90" step="1" value="0"></label>
+            <label class="field range-field" for="focal-x"><span>가로 초점</span><input id="focal-x" type="range" min="0" max="100" value="50"></label>
+            <label class="field range-field" for="focal-y"><span>세로 초점</span><input id="focal-y" type="range" min="0" max="100" value="50"></label>
+            <label class="field" for="asset-rights"><span>저작·사용 권한</span><input id="asset-rights" placeholder="직접 촬영 / 출처·사용 허가" maxlength="500"></label><p id="rights-note" class="field-note">직접 만든 이미지인지, 어디에서 사용 허가를 받았는지 적어주세요.</p>
+          </div></details>
+        </section>
+
+        <section class="property-section text-section" aria-labelledby="text-heading">
+          <div class="section-heading"><h2 id="text-heading">문구</h2><div class="text-heading-actions"><button id="clear-copy" class="text-button" type="button" aria-label="모든 문구와 브랜드 지우기" title="모든 문구와 브랜드 이름·로고 지우기">모두 지우기</button><button id="add-text" class="small-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>추가</button></div></div>
+          <div id="layer-list" class="layer-list" aria-label="문구 레이어"></div>
+          <p id="text-empty" class="field-note text-empty" hidden>문구가 없습니다. 사진만 사용해도 괜찮아요. 필요하면 ‘추가’를 눌러주세요.</p>
+          <label class="field text-value-field" for="text-value"><span class="sr-only">선택한 문구 내용</span><textarea id="text-value" rows="3" placeholder="이미지에 담을 이야기를 적어주세요."></textarea></label>
+          <div class="layer-actions" role="group" aria-label="선택한 문구 관리">
+            <button id="duplicate-layer" class="text-button" type="button">복제</button><span class="layer-order"><button id="layer-down" class="icon-button" type="button" aria-label="문구를 뒤로 보내기" title="뒤로 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><button id="layer-up" class="icon-button" type="button" aria-label="문구를 앞으로 가져오기" title="앞으로 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg></button></span><button id="delete-layer" class="text-button danger-text" type="button">삭제</button>
+          </div>
+          <div class="field-row font-row"><label class="field" for="text-font"><span>글꼴</span><select id="text-font"><option value="sans">기본 고딕</option><option value="serif">차분한 명조</option></select></label><label class="field" for="text-size"><span>크기</span><span class="input-unit"><input id="text-size" type="number" min="24" max="240" step="1" value="110"><span>px</span></span></label><label class="field" for="text-color"><span>색상</span><span class="color-control"><input id="text-color" type="color" value="#d8f36a"></span></label></div>
+          <div class="field-row"><label class="field" for="text-align"><span>정렬</span><select id="text-align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label><label class="field" for="text-line-height"><span>줄 간격</span><input id="text-line-height" type="number" min="0.8" max="2" step="0.05" value="1.15"></label></div>
+          <div class="field-row position-row"><label class="field" for="text-x"><span>가로 위치</span><span class="input-unit"><input id="text-x" type="number" min="0" max="95" step="0.5" value="10"><span>%</span></span></label><label class="field" for="text-y"><span>세로 위치</span><span class="input-unit"><input id="text-y" type="number" min="0" max="95" step="0.5" value="25"><span>%</span></span></label><label class="field" for="text-width"><span>문구 너비</span><span class="input-unit"><input id="text-width" type="number" min="5" max="100" step="1" value="80"><span>%</span></span></label></div>
+          <div class="text-options"><label for="text-fit"><input id="text-fit" type="checkbox" checked><span>영역에 맞게 글자 크기 조절</span></label><label for="text-shadow"><input id="text-shadow" type="checkbox"><span>문구에 그림자</span></label><label for="ratio-only"><input id="ratio-only" type="checkbox"><span>현재 비율에만 적용</span></label></div>
+        </section>
+        <div class="property-footer"><span class="studio-dot" aria-hidden="true"></span>작은 아이디어도, 선명하게.</div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="export-dialog" class="export-dialog" aria-labelledby="export-heading">
+    <div class="dialog-heading"><div><p class="eyebrow">READY TO SHARE</p><h2 id="export-heading">디자인을 내보내세요</h2></div><button id="export-close" class="icon-button" type="button" aria-label="다운로드 창 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <p class="dialog-description">올릴 곳에 맞는 비율을 선택해 저장하세요.</p>
+    <label class="field" for="export-format"><span>파일 형식</span><select id="export-format"><option value="png">PNG · 투명 배경 지원</option><option value="jpeg">JPEG · 투명 영역은 흰색</option></select></label>
+    <p class="field-note">사진 누끼만 저장하려면 ‘자동 배경 제거’의 ‘투명 PNG 저장’을 사용하세요.</p>
+    <fieldset class="export-ratios"><legend>저장할 비율</legend><label><input type="checkbox" name="export-ratio" value="square" checked><span><strong>1:1</strong><small>정사각형</small></span></label><label><input type="checkbox" name="export-ratio" value="portrait" checked><span><strong>4:5</strong><small>세로 게시물</small></span></label><label><input type="checkbox" name="export-ratio" value="story" checked><span><strong>9:16</strong><small>스토리</small></span></label><label><input type="checkbox" name="export-ratio" value="wide"><span><strong>16:9</strong><small>가로 썸네일</small></span></label></fieldset>
+    <p id="export-summary" class="export-summary" role="status">선택한 비율로 현재 디자인을 저장합니다.</p>
+    <div class="export-actions"><button id="download-current" class="button button-secondary" type="button">현재 비율만 저장</button><button id="download-bundle" class="button button-primary" type="button">선택한 비율 저장</button></div><p id="export-result" class="field-note" role="status"></p>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
