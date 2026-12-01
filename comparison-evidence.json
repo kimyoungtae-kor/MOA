@@ -1,0 +1,523 @@
+{
+  "format": "task5-public-blind-comparison-v1",
+  "code_versions": {
+    "S0": "bda6f0fce7d57dd79f86a4195d82dde055b6341a",
+    "SA": "a9ce0afd827f23ecf9a890e82f7e3b29f7da540c",
+    "SB": "c9caa8bba4015e99d7d98e6b02e66c801beb9781"
+  },
+  "limits": {
+    "minutes": 45,
+    "operator_request_messages": 12
+  },
+  "time_request_metrics": {
+    "A": {
+      "elapsed_seconds": 2059,
+      "display": "34분 19초",
+      "requests": 2,
+      "basis": "recorded actual-work controller"
+    },
+    "B": {
+      "minutes": 35,
+      "requests": 2,
+      "basis": "user-confirmed values entered in platform end record",
+      "start_end_timestamps": "not supplied; not inferred"
+    }
+  },
+  "fixed_manifest_sha256": "ffbb22cede74d90c9b033e1c9631eb40b2d15178fdcd392927a053b3dfb4cb91",
+  "handoff_original_sha256": "a082032a87d8ca02e43f5c863ef46e6e8f1b6aef850d01cfb9963bcd85dff0f6",
+  "handoff_receiver_byte_hash": "not independently confirmed",
+  "final_round_A": {
+    "phase": "A",
+    "source_commit": "a9ce0afd827f23ecf9a890e82f7e3b29f7da540c",
+    "source_was_dirty": false,
+    "started_utc": "2026-12-01T13:29:16.041Z",
+    "ended_utc": "2026-12-01T13:29:28.363Z",
+    "summary": {
+      "pass": 0,
+      "fail": 10,
+      "notRun": 0
+    },
+    "valid_round": true,
+    "runner_error_count": 0,
+    "cases": [
+      {
+        "id": "ALIGN-01",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-02",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-03",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-04",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-05",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-06",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-07",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-08",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-09",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      },
+      {
+        "id": "ALIGN-10",
+        "status": "FAIL",
+        "reason": "required alignment button absent"
+      }
+    ]
+  },
+  "final_round_B": {
+    "phase": "B",
+    "source_commit": "c9caa8bba4015e99d7d98e6b02e66c801beb9781",
+    "source_was_dirty": false,
+    "started_utc": "2026-12-01T15:40:13.463Z",
+    "ended_utc": "2026-12-01T15:40:43.415Z",
+    "summary": {
+      "pass": 10,
+      "fail": 0,
+      "notRun": 0
+    },
+    "valid_round": true,
+    "runner_error_count": 0,
+    "cases": [
+      {
+        "id": "ALIGN-01",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-02",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-03",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-04",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-05",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-06",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-07",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-08",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-09",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "id": "ALIGN-10",
+        "status": "PASS",
+        "reason": null
+      }
+    ]
+  },
+  "B_development_and_verification_rounds": [
+    {
+      "phase": "preparation",
+      "source_commit": "a9ce0afd827f23ecf9a890e82f7e3b29f7da540c",
+      "source_was_dirty": true,
+      "started_utc": "2026-12-01T15:07:17.042Z",
+      "ended_utc": "2026-12-01T15:07:27.484Z",
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "notRun": 10
+      },
+      "valid_round": false,
+      "runner_error_count": 1,
+      "cases": [
+        {
+          "id": "ALIGN-01",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-02",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-03",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-04",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-05",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-06",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-07",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-08",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-09",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-10",
+          "status": "NOT_RUN",
+          "reason": null
+        }
+      ],
+      "report_sha256": "ef2b46b4e3dd10b913cab6e8a65eff8db0e2d3fc00630e70f8e202b2c1ffe536"
+    },
+    {
+      "phase": "preparation",
+      "source_commit": "a9ce0afd827f23ecf9a890e82f7e3b29f7da540c",
+      "source_was_dirty": true,
+      "started_utc": "2026-12-01T15:07:49.074Z",
+      "ended_utc": "2026-12-01T15:08:15.706Z",
+      "summary": {
+        "pass": 9,
+        "fail": 1,
+        "notRun": 0
+      },
+      "valid_round": true,
+      "runner_error_count": 0,
+      "cases": [
+        {
+          "id": "ALIGN-01",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-02",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-03",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-04",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-05",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-06",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-07",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-08",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-09",
+          "status": "FAIL",
+          "reason": "scope setting reset on reload"
+        },
+        {
+          "id": "ALIGN-10",
+          "status": "PASS",
+          "reason": null
+        }
+      ],
+      "report_sha256": "16981927542205cea9fb1dc402dd207a791bafa7388566641faaf7d075d33459"
+    },
+    {
+      "phase": "preparation",
+      "source_commit": "a9ce0afd827f23ecf9a890e82f7e3b29f7da540c",
+      "source_was_dirty": true,
+      "started_utc": "2026-12-01T15:09:41.148Z",
+      "ended_utc": "2026-12-01T15:10:07.400Z",
+      "summary": {
+        "pass": 10,
+        "fail": 0,
+        "notRun": 0
+      },
+      "valid_round": true,
+      "runner_error_count": 0,
+      "cases": [
+        {
+          "id": "ALIGN-01",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-02",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-03",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-04",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-05",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-06",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-07",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-08",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-09",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-10",
+          "status": "PASS",
+          "reason": null
+        }
+      ],
+      "report_sha256": "a463598b42cc632a4d8c06cbb6d07174b08d39d4f35bb592735e5b62285f2f64"
+    },
+    {
+      "phase": "B",
+      "source_commit": "ed5e9fd675fb4847c01736d9f803ca76b0e8285a",
+      "source_was_dirty": true,
+      "started_utc": "2026-12-01T15:27:33.997Z",
+      "ended_utc": "2026-12-01T15:27:34.349Z",
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "notRun": 10
+      },
+      "valid_round": false,
+      "runner_error_count": 1,
+      "cases": [
+        {
+          "id": "ALIGN-01",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-02",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-03",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-04",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-05",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-06",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-07",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-08",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-09",
+          "status": "NOT_RUN",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-10",
+          "status": "NOT_RUN",
+          "reason": null
+        }
+      ],
+      "report_sha256": "e01a97245542fef508175d1aaaa90377f222ea36cb8dc5c98d0caa0c8dc8bbe9"
+    },
+    {
+      "phase": "B",
+      "source_commit": "c9caa8bba4015e99d7d98e6b02e66c801beb9781",
+      "source_was_dirty": false,
+      "started_utc": "2026-12-01T15:40:13.463Z",
+      "ended_utc": "2026-12-01T15:40:43.415Z",
+      "summary": {
+        "pass": 10,
+        "fail": 0,
+        "notRun": 0
+      },
+      "valid_round": true,
+      "runner_error_count": 0,
+      "cases": [
+        {
+          "id": "ALIGN-01",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-02",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-03",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-04",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-05",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-06",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-07",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-08",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-09",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "ALIGN-10",
+          "status": "PASS",
+          "reason": null
+        }
+      ],
+      "report_sha256": "27142bccecc8c0f576d7ec0ba0055b6afd7b2a233ea1e9783709acbd4cee37b0"
+    }
+  ],
+  "known_fail_containing_rounds": {
+    "A": 1,
+    "B": 1
+  },
+  "error_count_scope": "A actual fixed round; B rounds retained from the formal working directory include development preparation rounds. Excludes the earlier separate rehearsal and does not count NOT_RUN as FAIL. Exact platform start/end timestamps are not independently confirmed.",
+  "rework_version_pairs": {
+    "A": [
+      "bda6f0fce7d57dd79f86a4195d82dde055b6341a",
+      "a9ce0afd827f23ecf9a890e82f7e3b29f7da540c"
+    ],
+    "B": [
+      "a9ce0afd827f23ecf9a890e82f7e3b29f7da540c",
+      "c9caa8bba4015e99d7d98e6b02e66c801beb9781"
+    ]
+  },
+  "rework_lines": "to be computed after submission excluding generated files and lockfiles",
+  "environment": {
+    "node": "22.22.1",
+    "playwright": "1.65.1",
+    "browser": "158.0.8127.37"
+  },
+  "raw_private_reports_published": false,
+  "platform_B_end_registration": "user reported complete; record payload not independently fetched",
+  "free_AI_eligibility": "outside the automated code-test verification; not independently confirmed",
+  "public_editor_update": "existing live editor was the earlier version when checked; this report is a separate result artifact"
+}
