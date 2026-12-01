@@ -10,7 +10,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const expected = [
   'app.js', 'favicon.svg', 'index.html', 'styles.css',
   'src/background-config.js', 'src/background-state.js', 'src/background-worker.js', 'src/background.js',
-  'src/model.js', 'src/renderer.js', 'src/storage.js', 'src/zip.js',
+  'src/alignment.js', 'src/model.js', 'src/renderer.js', 'src/storage.js', 'src/zip.js',
   'vendor/ASSET_MANIFEST.json', 'vendor/onnxruntime-web-1.23.2/LICENSE',
   'vendor/onnxruntime-web-1.23.2/ThirdPartyNotices.txt',
   'vendor/onnxruntime-web-1.23.2/ort.wasm.min.mjs', 'vendor/onnxruntime-web-1.23.2/ort-wasm-simd-threaded.mjs',

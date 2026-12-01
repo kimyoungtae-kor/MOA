@@ -10,7 +10,7 @@ if (previous && (!previous.isDirectory() || previous.isSymbolicLink())) throw ne
 const publicFiles = [
   'index.html', 'styles.css', 'app.js', 'favicon.svg',
   'src/background-config.js', 'src/background-state.js', 'src/background-worker.js', 'src/background.js',
-  'src/model.js', 'src/renderer.js', 'src/storage.js', 'src/zip.js',
+  'src/alignment.js', 'src/model.js', 'src/renderer.js', 'src/storage.js', 'src/zip.js',
   'vendor/ASSET_MANIFEST.json', 'vendor/onnxruntime-web-1.23.2/ort.wasm.min.mjs',
   'vendor/onnxruntime-web-1.23.2/ort-wasm-simd-threaded.mjs', 'vendor/onnxruntime-web-1.23.2/ort-wasm-simd-threaded.wasm',
   'vendor/onnxruntime-web-1.23.2/LICENSE', 'vendor/onnxruntime-web-1.23.2/ThirdPartyNotices.txt',

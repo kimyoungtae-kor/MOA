@@ -3,6 +3,7 @@ import { renderDocument } from './src/renderer.js';
 import { zipFiles } from './src/zip.js';
 import { readRecord, writeRecord } from './src/storage.js';
 import { createBackgroundController, backgroundSupport } from './src/background.js';
+import { planLayerAlignment } from './src/alignment.js';
 
 const $ = (id) => document.getElementById(id);
 const uid = () => globalThis.crypto?.randomUUID?.() || `moa-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -184,6 +185,26 @@ function layerChange(patch, key) {
     if (input) input.value = patch.text;
   }
 }
+function applyAlignment(command) {
+  const plan = planLayerAlignment(doc, { layerId: selected, command, ratioOnly: $('ratio-only').checked });
+  if (!plan.enabled) { $('alignment-status').textContent = '문구를 선택해 주세요.'; return; }
+  if (!plan.changed) { $('alignment-status').textContent = '이미 해당 위치에 있습니다.'; return; }
+  // One direct history entry per alignment, regardless of how quickly buttons are pressed.
+  history.push(clone(doc)); if (history.length > 40) history.shift(); future = []; lastEdit = { key: '', time: 0 };
+  if (plan.basePatch) Object.assign(doc.layers.find(layer => layer.id === selected), plan.basePatch);
+  for (const [ratio, patch] of Object.entries(plan.overridePatches)) {
+    doc.overrides[ratio] ||= {}; doc.overrides[ratio][selected] ||= {};
+    const target = doc.overrides[ratio][selected];
+    for (const field of patch.remove) delete target[field];
+    Object.assign(target, patch.set);
+    if (!Object.keys(target).length) delete doc.overrides[ratio][selected];
+    if (!Object.keys(doc.overrides[ratio]).length) delete doc.overrides[ratio];
+  }
+  enqueueSave(); queueRender(); syncControls();
+  $('alignment-status').textContent = $('ratio-only').checked
+    ? `${RATIOS[doc.ratio].label} 비율에서 문구박스를 정렬했습니다.`
+    : '모든 비율에서 문구박스를 정렬했습니다.';
+}
 function replaceDocument(next, message, templateId = null) {
   drag = null;
   const valid = validateDocument(next); invalidateBackground(); ++imageLoadTickets.background; ++imageLoadTickets.logo; remember(); doc = valid; activeTemplateId = templateId;
@@ -215,14 +236,16 @@ function syncControls() {
   $('brand-name').value = doc.brand.name; $('brand-color').value = doc.brand.color;
   $('brand-clear').disabled = !doc.brand.name && !doc.brand.logo;
   $('text-value').value = layer.text; $('text-font').value = layer.font; $('text-size').value = layer.fontSize;
-  $('text-color').value = layer.color; $('text-x').value = Math.round(layer.x * 100); $('text-y').value = Math.round(layer.y * 100);
+  $('text-color').value = layer.color; $('text-x').value = (layer.x * 100).toString(); $('text-y').value = (layer.y * 100).toString();
   $('text-width').value = Math.round(layer.width * 100); $('text-align').value = layer.align;
   $('text-line-height').value = layer.lineHeight; $('text-fit').checked = layer.autoFit; $('text-shadow').checked = layer.shadow;
   document.querySelectorAll('[data-form-role]').forEach((input) => {
     const source = doc.layers.find((item) => item.role === input.dataset.formRole);
     input.disabled = !source; input.value = source?.text || '';
   });
-  for (const id of ['text-value', 'text-font', 'text-size', 'text-color', 'text-x', 'text-y', 'text-width', 'text-align', 'text-line-height', 'text-fit', 'text-shadow', 'ratio-only', 'duplicate-layer', 'delete-layer']) $(id).disabled = !chosen;
+  for (const id of ['text-value', 'text-font', 'text-size', 'text-color', 'text-x', 'text-y', 'text-width', 'text-align', 'text-line-height', 'text-fit', 'text-shadow', 'ratio-only', 'duplicate-layer', 'delete-layer', 'align-left', 'align-center-x', 'align-right', 'align-top', 'align-center-y', 'align-bottom']) $(id).disabled = !chosen;
+  $('alignment-status').textContent = chosen ? chosen.visible === false ? '숨김 문구의 위치를 변경합니다.' : '' : '문구를 선택해 주세요.';
+  $('alignment-scope').textContent = $('ratio-only').checked ? `적용: 현재 ${RATIOS[doc.ratio].label} 비율` : '적용: 모든 비율';
   const selectedIndex = doc.layers.findIndex((item) => item.id === selected);
   $('layer-down').disabled = selectedIndex <= 0;
   $('layer-up').disabled = selectedIndex < 0 || selectedIndex === doc.layers.length - 1;
@@ -498,6 +521,7 @@ function addLayer(duplicate = false) {
   }, '', true);
 }
 function bind() {
+  try { $('ratio-only').checked = sessionStorage.getItem('moa:ratio-only') === 'true'; } catch { /* The default remains OFF when session storage is unavailable. */ }
   $('blank-start').addEventListener('click', () => replaceDocument(createBlankDocument(doc), '문구·브랜드·배경 장식 없이 사진 작업을 시작합니다. 실행 취소로 돌아갈 수 있어요.'));
   $('clear-copy').addEventListener('click', () => {
     drag = null; ++imageLoadTickets.logo;
@@ -559,8 +583,15 @@ function bind() {
     if (text.length > 10000) { e.target.value = currentLayer().text; return say('문구는 10,000자까지 입력할 수 있습니다. 기존 문구는 유지됩니다.', true); }
     layerChange({ text }, 'text');
   });
-  for (const [id, field, min, max, scale] of [['text-size', 'fontSize', 24, 240, 1], ['text-x', 'x', 0, 95, 0.01], ['text-y', 'y', 0, 95, 0.01], ['text-width', 'width', 5, 100, 0.01], ['text-line-height', 'lineHeight', 0.8, 2, 1]]) {
+  for (const [id, field, min, max, scale] of [['text-size', 'fontSize', 24, 240, 1], ['text-x', 'x', 0, 100, 0.01], ['text-y', 'y', 0, 100, 0.01], ['text-width', 'width', 2, 100, 0.01], ['text-line-height', 'lineHeight', 0.8, 2, 1]]) {
     $(id).addEventListener('input', (e) => { if (e.target.value === '') return; const value = Number(e.target.value); if (!Number.isFinite(value)) return; layerChange({ [field]: Math.min(max, Math.max(min, value)) * scale }, id); });
+  }
+  $('ratio-only').addEventListener('change', () => {
+    try { sessionStorage.setItem('moa:ratio-only', String($('ratio-only').checked)); } catch { /* Scope selection still works for this page. */ }
+    syncControls();
+  });
+  for (const [id, command] of [['align-left', 'left'], ['align-center-x', 'center-x'], ['align-right', 'right'], ['align-top', 'top'], ['align-center-y', 'center-y'], ['align-bottom', 'bottom']]) {
+    $(id).addEventListener('click', () => applyAlignment(command));
   }
   for (const [id, field] of [['text-color', 'color'], ['text-font', 'font'], ['text-align', 'align']]) $(id).addEventListener('input', (e) => layerChange({ [field]: e.target.value }, id));
   for (const [id, field] of [['text-fit', 'autoFit'], ['text-shadow', 'shadow']]) $(id).addEventListener('change', (e) => layerChange({ [field]: e.target.checked }, id));
@@ -590,7 +621,7 @@ function bind() {
     const layer = doc.layers.find((l) => l.id === drag.layerId);
     if (!layer || selected !== drag.layerId) { drag = null; return; }
     if (!drag.moved) { remember(); drag.moved = true; }
-    const patch = { x: Math.min(0.95, Math.max(0, drag.startX + (e.clientX - drag.x) / drag.width)), y: Math.min(0.95, Math.max(0, drag.startY + (e.clientY - drag.y) / drag.height)) };
+    const patch = { x: Math.min(1, Math.max(0, drag.startX + (e.clientX - drag.x) / drag.width)), y: Math.min(1, Math.max(0, drag.startY + (e.clientY - drag.y) / drag.height)) };
     if ($('ratio-only').checked) { doc.overrides[doc.ratio] ||= {}; doc.overrides[doc.ratio][selected] = { ...doc.overrides[doc.ratio][selected], ...patch }; }
     else { Object.assign(layer, patch); for (const o of Object.values(doc.overrides)) if (o[selected]) { delete o[selected].x; delete o[selected].y; } }
     $('text-x').value = Math.round(patch.x * 100); $('text-y').value = Math.round(patch.y * 100); queueRender();
@@ -600,7 +631,7 @@ function bind() {
   canvas.addEventListener('keydown', (e) => {
     const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     if (!directions[e.key] || !currentLayer()) return; e.preventDefault(); const layer = currentLayer(); const [x, y] = directions[e.key]; const step = e.shiftKey ? 0.01 : 0.002;
-    layerChange({ x: Math.max(0, Math.min(0.95, layer.x + x * step)), y: Math.max(0, Math.min(0.95, layer.y + y * step)) }, 'keyboard-position'); syncControls();
+    layerChange({ x: Math.max(0, Math.min(1, layer.x + x * step)), y: Math.max(0, Math.min(1, layer.y + y * step)) }, 'keyboard-position'); syncControls();
   });
   document.addEventListener('keydown', (e) => {
     if (!(e.ctrlKey || e.metaKey)) return;
