@@ -85,3 +85,7 @@ npm test
 문서 검증·JSON·CSV·배경 제거 상태와 수치 처리를 검사합니다.
 
 모델의 출처와 사용 조건은 [모델 안내](models/README.md), 런타임과 라이선스 고지는 [자산 목록](vendor/ASSET_MANIFEST.json)에 정리되어 있습니다.
+
+## 정렬 기능 검사
+
+고정된10개 시나리오는 `npm run test:alignment`로 실행한다. 검사 전용4191 서버와 임시 브라우저를 사용하고 결과를 저장소 밖 `../task5-results/`에 저장한다. 설치·준비검사·실제회차의 구분은 [검사 안내](task5/README.md)를 참고한다. 정렬 기능 구현 전에는 버튼 부재가 FAIL로 표시된다.

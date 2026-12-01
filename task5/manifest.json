@@ -1,0 +1,33 @@
+{
+  "format": "moa-alignment-fixed-assets-v1",
+  "version": "1.1",
+  "scope": "Test assets prepared before the experiment; not a platform start record or a source commit.",
+  "case_ids": [
+    "ALIGN-01",
+    "ALIGN-02",
+    "ALIGN-03",
+    "ALIGN-04",
+    "ALIGN-05",
+    "ALIGN-06",
+    "ALIGN-07",
+    "ALIGN-08",
+    "ALIGN-09",
+    "ALIGN-10"
+  ],
+  "files": {
+    "task5/README.md": "7dc495b33be274128f4fc6341da2cec5ac1beaf3dc42373c56202a2765a9a0d6",
+    "task5/feature-spec.md": "99a335622d9bbe9a8607a754c89cb666134d29ae6932236497fb926fc7b60449",
+    "task5/fixed-ten.md": "2d4b13271d1437ee5f633a3d4e3b85f7f54031b7b69d1d7c5cddb2e36df200d6",
+    "task5/freeze-assets.mjs": "ce771089d2d689ca0e3c072919b02749f027b1b02aa277d042689ab8f7a89c1f",
+    "task5/initial-request.txt": "ae56bc1c6a2d74ac6b9c8d73b4d853b8ddec30a9cd61ed4cbd1503edf78114dc",
+    "task5/inputs.json": "8491d92d2edf96c5c683d6fc60395651be29cefb6519154ddd27d22e742f805f",
+    "task5/run-alignment.mjs": "3776bcf6e79d38a02d5228f0d170c33ceaa0e5abf25a3d726574ac9fb6cc17a8",
+    "task5/runner-core.mjs": "4a90eb155c20f4ffa60b9013844ba4cd1f416a69fb81d2605d0f86d857c255fb",
+    "task5/runner-core.test.mjs": "c05a0137486528006869d8fa0ff98145ead232477a13f148320b41aadd319fbe",
+    "task5/runner-lifecycle.mjs": "17c89e920a48fd353f388462508e97ff080cf8c157364ebfabb8ce0c571fcf8b",
+    "task5/runner-lifecycle.test.mjs": "14601b8932d8cda477cfb8d3d0b8a70703a890508ab2a4e0575912b4b76b7dd6",
+    "package.json": "c5a7e7892bd7d0146bc52d6543339f65b82763e7c4b020e917a4701945c667ac",
+    "package-lock.json": "2e433a24ac5a00acbb4d4582e2b432b68c7e681eaaeafca9b64c64fb7ac46345",
+    ".gitattributes": "14c785054f21ee985751ba69a31c3081b4d2f5a945fed723b482b06bb05402c4"
+  }
+}

@@ -3,6 +3,10 @@ node_modules/
 dist/
 coverage/
 release/
+.cache/
+playwright-report/
+test-results/
+/task5-results/
 *.log
 
 # Internal planning, submission drafts and browser QA

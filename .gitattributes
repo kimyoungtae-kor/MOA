@@ -1,0 +1,5 @@
+# Preserve fixed experiment assets across Windows and Linux checkouts.
+/task5/** -text
+/package.json -text
+/package-lock.json -text
+/.gitattributes -text

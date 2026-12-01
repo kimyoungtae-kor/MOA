@@ -1,0 +1,787 @@
+{
+  "format": "t05-alignment-design-inputs",
+  "version": "1.0",
+  "status": "design-only-not-executed",
+  "caseCount": 10,
+  "numericAbsoluteTolerance": 1e-09,
+  "scenarios": [
+    {
+      "id": "ALIGN-01",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "square",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.4,
+            "height": 0.2,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {},
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": true
+      },
+      "expected": {
+        "square": {
+          "x": 0,
+          "y": 0.22
+        }
+      }
+    },
+    {
+      "id": "ALIGN-02",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "square",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.4,
+            "height": 0.2,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {},
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": true
+      },
+      "expected": {
+        "square": {
+          "x": 0.3,
+          "y": 0.22
+        }
+      }
+    },
+    {
+      "id": "ALIGN-03",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "square",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.02,
+            "height": 0.2,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {},
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": true
+      },
+      "expected": {
+        "square": {
+          "x": 0.98,
+          "y": 0.22
+        },
+        "xSequence": [
+          0.98,
+          0.978,
+          0.98
+        ]
+      }
+    },
+    {
+      "id": "ALIGN-04",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "square",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.4,
+            "height": 0.2,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {},
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": true
+      },
+      "expected": {
+        "square": {
+          "x": 0.18,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "ALIGN-05",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "square",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.4,
+            "height": 0.2,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {},
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": true
+      },
+      "expected": {
+        "square": {
+          "x": 0.18,
+          "y": 0.4
+        }
+      }
+    },
+    {
+      "id": "ALIGN-06",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "square",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.4,
+            "height": 0.02,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {},
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": true
+      },
+      "expected": {
+        "square": {
+          "x": 0.18,
+          "y": 0.98
+        },
+        "ySequence": [
+          0.98,
+          0.978,
+          0.98
+        ]
+      }
+    },
+    {
+      "id": "ALIGN-07",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "portrait",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.4,
+            "height": 0.2,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {
+          "portrait": {
+            "L1": {
+              "width": 0.6,
+              "height": 0.3
+            }
+          }
+        },
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": true
+      },
+      "expected": {
+        "portrait": {
+          "x": 0.4,
+          "y": 0.22
+        },
+        "xSequence": [
+          0.4,
+          0.18,
+          0.4
+        ],
+        "baseX": 0.18
+      }
+    },
+    {
+      "id": "ALIGN-08",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "portrait",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.4,
+            "height": 0.2,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {
+          "portrait": {
+            "L1": {
+              "width": 0.6,
+              "height": 0.3
+            }
+          }
+        },
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": false
+      },
+      "expected": {
+        "square": {
+          "x": 0.3,
+          "y": 0.22
+        },
+        "portrait": {
+          "x": 0.2,
+          "y": 0.22
+        },
+        "story": {
+          "x": 0.3,
+          "y": 0.22
+        },
+        "wide": {
+          "x": 0.3,
+          "y": 0.22
+        },
+        "undoAllX": 0.18
+      }
+    },
+    {
+      "id": "ALIGN-09",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "square",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [
+          {
+            "id": "L1",
+            "role": "custom",
+            "text": "정렬 확인",
+            "x": 0.18,
+            "y": 0.22,
+            "width": 0.4,
+            "height": 0.2,
+            "fontSize": 36,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          },
+          {
+            "id": "L2",
+            "role": "custom",
+            "text": "유지 확인",
+            "x": 0.08,
+            "y": 0.72,
+            "width": 0.22,
+            "height": 0.08,
+            "fontSize": 24,
+            "font": "sans",
+            "fontWeight": 400,
+            "lineHeight": 1.2,
+            "color": "#000000",
+            "align": "left",
+            "autoFit": false,
+            "shadow": false,
+            "visible": true
+          }
+        ],
+        "overrides": {},
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": "L1",
+        "ratioOnly": true
+      },
+      "expected": {
+        "square": {
+          "x": 0.6,
+          "y": 0.22
+        },
+        "xSequence": [
+          0.3,
+          0.6,
+          0.3,
+          0.18,
+          0.3,
+          0.3,
+          0.6,
+          0.6
+        ],
+        "reloadX": 0.6,
+        "noopAdditionalWorkspacePuts": 0
+      }
+    },
+    {
+      "id": "ALIGN-10",
+      "document": {
+        "version": 1,
+        "id": "T05-DOC",
+        "name": "정렬 시험 문서",
+        "ratio": "square",
+        "presetId": "blank",
+        "background": {
+          "color": "#FFFFFF",
+          "accent": "#000000",
+          "style": "plain",
+          "image": null,
+          "fit": "contain",
+          "focalX": 0.5,
+          "focalY": 0.5,
+          "dim": 0,
+          "transparent": false
+        },
+        "brand": {
+          "name": "",
+          "color": "#000000",
+          "logo": null
+        },
+        "layers": [],
+        "overrides": {},
+        "assetRights": "직접 작성한 시험 문구 · 외부 이미지 없음"
+      },
+      "ui": {
+        "selected": null,
+        "ratioOnly": false,
+        "scopeControlPolicy": "disabled-preserve-default-off-skip-toggle"
+      },
+      "expected": {
+        "allSixDisabled": true,
+        "selected": null,
+        "workspacePuts": 0
+      }
+    }
+  ]
+}

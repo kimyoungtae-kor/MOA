@@ -9,6 +9,12 @@
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "check:release": "node scripts/check-release.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:alignment": "node task5/run-alignment.mjs",
+    "test:alignment:runner": "node --test task5/runner-core.test.mjs task5/runner-lifecycle.test.mjs",
+    "alignment:freeze": "node task5/freeze-assets.mjs --preparation"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }
